@@ -2,6 +2,8 @@
 
 ## [Unreleased]
 
+_Last checked: 2026-12-07_
+
 _Last checked: 2026-12-06_
 
 _Last checked: 2026-12-05_
