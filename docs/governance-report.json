@@ -1,20 +1,19 @@
 {
-  "generated_at": "2026-12-13T13:01:00.481734+00:00",
+  "generated_at": "2026-12-13T16:45:11.936794+00:00",
   "date": "2026-12-13",
-  "avg_score": 78.8,
+  "avg_score": 87.4,
   "governance_level": 4,
   "governance_level_name": "Measured",
   "repo_count": 44,
   "not_scored": [],
-  "fully_compliant": 22,
-  "mostly_compliant": 12,
-  "non_compliant": 10,
+  "fully_compliant": 25,
+  "mostly_compliant": 16,
+  "non_compliant": 3,
   "top_gaps": [
     "CHANGELOG updated in last 30 days",
     "Nightly agent configured",
     "Test suite present",
-    "ADR directory present",
-    "CONTRIBUTING.md present"
+    "ADR directory present"
   ],
   "repos": [
     {
@@ -39,15 +38,11 @@
     },
     {
       "repo": "ai-incident-war-room",
-      "score": 35,
-      "level": "non-compliant",
-      "passed": 3,
+      "score": 85,
+      "level": "mostly-compliant",
+      "passed": 7,
       "failed": [
-        "ADR directory present",
-        "CHANGELOG updated in last 30 days",
-        "CONTRIBUTING.md present",
-        "Nightly agent configured",
-        "Test suite present"
+        "Nightly agent configured"
       ]
     },
     {
@@ -79,28 +74,17 @@
     },
     {
       "repo": "brianpelow",
-      "score": 40,
-      "level": "non-compliant",
-      "passed": 3,
-      "failed": [
-        "CODEOWNERS defined",
-        "ADR directory present",
-        "CHANGELOG updated in last 30 days",
-        "CONTRIBUTING.md present",
-        "Test suite present"
-      ]
+      "score": 100,
+      "level": "fully-compliant",
+      "passed": 8,
+      "failed": []
     },
     {
       "repo": "brianpelow.github.io",
-      "score": 50,
-      "level": "non-compliant",
-      "passed": 4,
-      "failed": [
-        "ADR directory present",
-        "CHANGELOG updated in last 30 days",
-        "CONTRIBUTING.md present",
-        "Test suite present"
-      ]
+      "score": 100,
+      "level": "fully-compliant",
+      "passed": 8,
+      "failed": []
     },
     {
       "repo": "cab-automation",
@@ -139,25 +123,19 @@
     },
     {
       "repo": "cto-interview-simulator",
-      "score": 35,
-      "level": "non-compliant",
-      "passed": 3,
+      "score": 85,
+      "level": "mostly-compliant",
+      "passed": 7,
       "failed": [
-        "ADR directory present",
-        "CHANGELOG updated in last 30 days",
-        "CONTRIBUTING.md present",
-        "Nightly agent configured",
-        "Test suite present"
+        "Nightly agent configured"
       ]
     },
     {
       "repo": "DataPipelineAgent",
-      "score": 90,
+      "score": 100,
       "level": "fully-compliant",
-      "passed": 7,
-      "failed": [
-        "CHANGELOG updated in last 30 days"
-      ]
+      "passed": 8,
+      "failed": []
     },
     {
       "repo": "dependency-sentinel",
@@ -181,12 +159,11 @@
     },
     {
       "repo": "fintech-platform-reference",
-      "score": 70,
-      "level": "mostly-compliant",
-      "passed": 6,
+      "score": 90,
+      "level": "fully-compliant",
+      "passed": 7,
       "failed": [
-        "CHANGELOG updated in last 30 days",
-        "Test suite present"
+        "CHANGELOG updated in last 30 days"
       ]
     },
     {
@@ -218,13 +195,11 @@
     },
     {
       "repo": "integrated-strategy",
-      "score": 55,
-      "level": "non-compliant",
-      "passed": 5,
+      "score": 85,
+      "level": "mostly-compliant",
+      "passed": 7,
       "failed": [
-        "ADR directory present",
-        "Nightly agent configured",
-        "Test suite present"
+        "Nightly agent configured"
       ]
     },
     {
@@ -306,15 +281,11 @@
     },
     {
       "repo": "platform-maturity-assessment",
-      "score": 35,
-      "level": "non-compliant",
-      "passed": 3,
+      "score": 85,
+      "level": "mostly-compliant",
+      "passed": 7,
       "failed": [
-        "ADR directory present",
-        "CHANGELOG updated in last 30 days",
-        "CONTRIBUTING.md present",
-        "Nightly agent configured",
-        "Test suite present"
+        "Nightly agent configured"
       ]
     },
     {
@@ -335,15 +306,11 @@
     },
     {
       "repo": "portfolio-assistant",
-      "score": 35,
-      "level": "non-compliant",
-      "passed": 3,
+      "score": 85,
+      "level": "mostly-compliant",
+      "passed": 7,
       "failed": [
-        "ADR directory present",
-        "CHANGELOG updated in last 30 days",
-        "CONTRIBUTING.md present",
-        "Nightly agent configured",
-        "Test suite present"
+        "Nightly agent configured"
       ]
     },
     {
@@ -357,12 +324,10 @@
     },
     {
       "repo": "regulatory-change-impact-agent",
-      "score": 90,
+      "score": 100,
       "level": "fully-compliant",
-      "passed": 7,
-      "failed": [
-        "CHANGELOG updated in last 30 days"
-      ]
+      "passed": 8,
+      "failed": []
     },
     {
       "repo": "repoforge",

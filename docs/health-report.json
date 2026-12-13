@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-13T13:00:44.591454+00:00",
+  "generated_at": "2026-12-13T16:44:56.671445+00:00",
   "date": "2026-12-13",
   "platform_score": 88,
   "healthy_repos": 25,
@@ -66,14 +66,14 @@
           "workflow": "sync-readme",
           "path": ".github/workflows/sync-readme.yml",
           "cadence_hours": 24.0,
-          "state": "disabled_inactivity",
-          "last_run": null,
-          "conclusion": "",
-          "verdict": "disabled"
+          "state": "active",
+          "last_run": "2026-10-17T09:40:42Z",
+          "conclusion": "success",
+          "verdict": "stopped"
         }
       ],
       "notes": [
-        "sync-readme: disabled"
+        "sync-readme: stopped"
       ]
     },
     {
@@ -87,14 +87,14 @@
           "workflow": "sync-catalog",
           "path": ".github/workflows/sync-catalog.yml",
           "cadence_hours": 24.0,
-          "state": "disabled_inactivity",
-          "last_run": null,
-          "conclusion": "",
-          "verdict": "disabled"
+          "state": "active",
+          "last_run": "2026-10-17T09:34:16Z",
+          "conclusion": "success",
+          "verdict": "stopped"
         }
       ],
       "notes": [
-        "sync-catalog: disabled"
+        "sync-catalog: stopped"
       ]
     },
     {
@@ -109,7 +109,7 @@
           "path": ".github/workflows/nightly-agent.yml",
           "cadence_hours": 24.0,
           "state": "active",
-          "last_run": "2026-12-12T16:36:53Z",
+          "last_run": "2026-12-13T15:38:43Z",
           "conclusion": "success",
           "verdict": "ok"
         }
@@ -147,7 +147,7 @@
           "path": ".github/workflows/nightly-agent.yml",
           "cadence_hours": 24.0,
           "state": "active",
-          "last_run": "2026-12-12T16:40:57Z",
+          "last_run": "2026-12-13T15:43:04Z",
           "conclusion": "success",
           "verdict": "ok"
         }
@@ -166,7 +166,7 @@
           "path": ".github/workflows/nightly-agent.yml",
           "cadence_hours": 24.0,
           "state": "active",
-          "last_run": "2026-12-12T16:21:43Z",
+          "last_run": "2026-12-13T15:22:26Z",
           "conclusion": "success",
           "verdict": "ok"
         }
@@ -184,14 +184,14 @@
           "workflow": "Dependency Triage",
           "path": ".github/workflows/triage.yml",
           "cadence_hours": 24.0,
-          "state": "disabled_inactivity",
-          "last_run": null,
-          "conclusion": "",
-          "verdict": "disabled"
+          "state": "active",
+          "last_run": "2026-10-17T10:30:33Z",
+          "conclusion": "success",
+          "verdict": "stopped"
         }
       ],
       "notes": [
-        "Dependency Triage: disabled"
+        "Dependency Triage: stopped"
       ]
     },
     {
@@ -206,7 +206,7 @@
           "path": ".github/workflows/nightly-agent.yml",
           "cadence_hours": 24.0,
           "state": "active",
-          "last_run": "2026-12-12T16:39:11Z",
+          "last_run": "2026-12-13T15:41:48Z",
           "conclusion": "success",
           "verdict": "ok"
         }
@@ -225,7 +225,7 @@
           "path": ".github/workflows/nightly-agent.yml",
           "cadence_hours": 24.0,
           "state": "active",
-          "last_run": "2026-12-12T16:21:17Z",
+          "last_run": "2026-12-13T15:21:50Z",
           "conclusion": "success",
           "verdict": "ok"
         }
@@ -244,7 +244,7 @@
           "path": ".github/workflows/nightly-agent.yml",
           "cadence_hours": 24.0,
           "state": "active",
-          "last_run": "2026-12-12T16:22:19Z",
+          "last_run": "2026-12-13T15:23:48Z",
           "conclusion": "success",
           "verdict": "ok"
         }
@@ -263,7 +263,7 @@
           "path": ".github/workflows/nightly-agent.yml",
           "cadence_hours": 24.0,
           "state": "active",
-          "last_run": "2026-12-12T16:45:59Z",
+          "last_run": "2026-12-13T15:49:27Z",
           "conclusion": "success",
           "verdict": "ok"
         }
@@ -282,7 +282,7 @@
           "path": ".github/workflows/nightly-agent.yml",
           "cadence_hours": 24.0,
           "state": "active",
-          "last_run": "2026-12-12T16:20:17Z",
+          "last_run": "2026-12-13T15:20:34Z",
           "conclusion": "success",
           "verdict": "ok"
         }
@@ -301,7 +301,7 @@
           "path": ".github/workflows/nightly-agent.yml",
           "cadence_hours": 24.0,
           "state": "active",
-          "last_run": "2026-12-12T16:20:44Z",
+          "last_run": "2026-12-13T15:21:14Z",
           "conclusion": "success",
           "verdict": "ok"
         }
@@ -320,7 +320,7 @@
           "path": ".github/workflows/nightly-agent.yml",
           "cadence_hours": 24.0,
           "state": "active",
-          "last_run": "2026-12-12T16:32:26Z",
+          "last_run": "2026-12-13T15:34:33Z",
           "conclusion": "success",
           "verdict": "ok"
         }
@@ -339,9 +339,9 @@
           "path": ".github/workflows/nightly-health-check.yml",
           "cadence_hours": 24.0,
           "state": "active",
-          "last_run": "2026-12-12T17:27:06Z",
-          "conclusion": "success",
-          "verdict": "ok"
+          "last_run": "2026-12-13T16:44:06Z",
+          "conclusion": "",
+          "verdict": "running"
         },
         {
           "workflow": "Weekly platform report",
@@ -367,7 +367,7 @@
           "path": ".github/workflows/nightly-agent.yml",
           "cadence_hours": 24.0,
           "state": "active",
-          "last_run": "2026-12-12T16:18:12Z",
+          "last_run": "2026-12-13T15:17:43Z",
           "conclusion": "success",
           "verdict": "ok"
         }
@@ -386,7 +386,7 @@
           "path": ".github/workflows/nightly-agent.yml",
           "cadence_hours": 24.0,
           "state": "active",
-          "last_run": "2026-12-12T16:31:44Z",
+          "last_run": "2026-12-13T15:33:29Z",
           "conclusion": "success",
           "verdict": "ok"
         }
@@ -426,7 +426,7 @@
           "path": ".github/workflows/nightly-agent.yml",
           "cadence_hours": 24.0,
           "state": "active",
-          "last_run": "2026-12-12T16:45:06Z",
+          "last_run": "2026-12-13T15:48:42Z",
           "conclusion": "success",
           "verdict": "ok"
         }
@@ -464,7 +464,7 @@
           "path": ".github/workflows/nightly-agent.yml",
           "cadence_hours": 24.0,
           "state": "active",
-          "last_run": "2026-12-12T16:26:48Z",
+          "last_run": "2026-12-13T15:27:59Z",
           "conclusion": "success",
           "verdict": "ok"
         }
@@ -483,7 +483,7 @@
           "path": ".github/workflows/nightly-agent.yml",
           "cadence_hours": 24.0,
           "state": "active",
-          "last_run": "2026-12-12T16:12:26Z",
+          "last_run": "2026-12-13T15:11:29Z",
           "conclusion": "success",
           "verdict": "ok"
         }
@@ -502,7 +502,7 @@
           "path": ".github/workflows/nightly-agent.yml",
           "cadence_hours": 24.0,
           "state": "active",
-          "last_run": "2026-12-12T16:07:43Z",
+          "last_run": "2026-12-13T15:05:20Z",
           "conclusion": "success",
           "verdict": "ok"
         }
@@ -521,7 +521,7 @@
           "path": ".github/workflows/nightly-agent.yml",
           "cadence_hours": 24.0,
           "state": "active",
-          "last_run": "2026-12-12T16:38:51Z",
+          "last_run": "2026-12-13T15:41:26Z",
           "conclusion": "success",
           "verdict": "ok"
         }
@@ -540,7 +540,7 @@
           "path": ".github/workflows/nightly-agent.yml",
           "cadence_hours": 24.0,
           "state": "active",
-          "last_run": "2026-12-12T16:19:23Z",
+          "last_run": "2026-12-13T15:19:17Z",
           "conclusion": "success",
           "verdict": "ok"
         }
@@ -559,7 +559,7 @@
           "path": ".github/workflows/nightly-agent.yml",
           "cadence_hours": 24.0,
           "state": "active",
-          "last_run": "2026-12-12T16:07:52Z",
+          "last_run": "2026-12-13T15:05:37Z",
           "conclusion": "success",
           "verdict": "ok"
         }
