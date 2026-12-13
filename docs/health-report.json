@@ -1,117 +1,589 @@
 {
-  "generated_at": "2026-12-12T17:27:18.021259+00:00",
-  "date": "2026-12-12",
-  "platform_score": 97,
-  "healthy_repos": 15,
-  "failed_repos": 0,
-  "total_repos": 15,
-  "failures": [],
+  "generated_at": "2026-12-13T13:00:44.591454+00:00",
+  "date": "2026-12-13",
+  "platform_score": 88,
+  "healthy_repos": 25,
+  "failed_repos": 4,
+  "total_repos": 29,
+  "repos_scanned": 44,
+  "scheduled_agents": 30,
+  "unreadable_repos": 0,
+  "source": "github",
+  "failures": [
+    "brianpelow",
+    "brianpelow.github.io",
+    "dependency-sentinel",
+    "portfolio-assistant"
+  ],
   "issues_opened": 0,
   "repos": [
     {
-      "repo": "repoforge",
-      "score": 80,
+      "repo": "ai-regulation-tracker",
+      "score": 100,
       "status": "healthy",
+      "agent_ok": true,
+      "ci_ok": true,
+      "agents": [
+        {
+          "workflow": "AI Regulation Tracker",
+          "path": ".github/workflows/tracker.yml",
+          "cadence_hours": 24.0,
+          "state": "active",
+          "last_run": "2026-12-12T21:44:51Z",
+          "conclusion": "success",
+          "verdict": "ok"
+        }
+      ],
+      "notes": []
+    },
+    {
+      "repo": "BoardroomBrief",
+      "score": 100,
+      "status": "healthy",
+      "agent_ok": true,
+      "ci_ok": true,
+      "agents": [
+        {
+          "workflow": "Nightly agent",
+          "path": ".github/workflows/nightly-agent.yml",
+          "cadence_hours": 168.0,
+          "state": "active",
+          "last_run": "2026-12-07T20:20:35Z",
+          "conclusion": "success",
+          "verdict": "ok"
+        }
+      ],
+      "notes": []
+    },
+    {
+      "repo": "brianpelow",
+      "score": 20,
+      "status": "failed",
       "agent_ok": false,
-      "ci_ok": true
+      "ci_ok": true,
+      "agents": [
+        {
+          "workflow": "sync-readme",
+          "path": ".github/workflows/sync-readme.yml",
+          "cadence_hours": 24.0,
+          "state": "disabled_inactivity",
+          "last_run": null,
+          "conclusion": "",
+          "verdict": "disabled"
+        }
+      ],
+      "notes": [
+        "sync-readme: disabled"
+      ]
     },
     {
-      "repo": "pr-autopilot",
+      "repo": "brianpelow.github.io",
+      "score": 20,
+      "status": "failed",
+      "agent_ok": false,
+      "ci_ok": true,
+      "agents": [
+        {
+          "workflow": "sync-catalog",
+          "path": ".github/workflows/sync-catalog.yml",
+          "cadence_hours": 24.0,
+          "state": "disabled_inactivity",
+          "last_run": null,
+          "conclusion": "",
+          "verdict": "disabled"
+        }
+      ],
+      "notes": [
+        "sync-catalog: disabled"
+      ]
+    },
+    {
+      "repo": "cab-automation",
       "score": 100,
       "status": "healthy",
       "agent_ok": true,
-      "ci_ok": true
+      "ci_ok": true,
+      "agents": [
+        {
+          "workflow": "Nightly agent",
+          "path": ".github/workflows/nightly-agent.yml",
+          "cadence_hours": 24.0,
+          "state": "active",
+          "last_run": "2026-12-12T16:36:53Z",
+          "conclusion": "success",
+          "verdict": "ok"
+        }
+      ],
+      "notes": []
     },
     {
-      "repo": "runbook-gen",
+      "repo": "code-compliance-auditor",
       "score": 100,
       "status": "healthy",
       "agent_ok": true,
-      "ci_ok": true
+      "ci_ok": true,
+      "agents": [
+        {
+          "workflow": "Nightly Audit",
+          "path": ".github/workflows/nightly.yml",
+          "cadence_hours": 24.0,
+          "state": "active",
+          "last_run": "2026-12-12T17:31:32Z",
+          "conclusion": "success",
+          "verdict": "ok"
+        }
+      ],
+      "notes": []
     },
     {
-      "repo": "mcp-incident-intel",
+      "repo": "code-roast",
       "score": 100,
       "status": "healthy",
       "agent_ok": true,
-      "ci_ok": true
-    },
-    {
-      "repo": "mcp-compliance-grc",
-      "score": 100,
-      "status": "healthy",
-      "agent_ok": true,
-      "ci_ok": true
-    },
-    {
-      "repo": "mcp-developer-portal",
-      "score": 100,
-      "status": "healthy",
-      "agent_ok": true,
-      "ci_ok": true
-    },
-    {
-      "repo": "TeamHealthRadar",
-      "score": 100,
-      "status": "healthy",
-      "agent_ok": true,
-      "ci_ok": true
-    },
-    {
-      "repo": "PlatformSLOBoard",
-      "score": 100,
-      "status": "healthy",
-      "agent_ok": true,
-      "ci_ok": true
-    },
-    {
-      "repo": "TechDebtLedger",
-      "score": 100,
-      "status": "healthy",
-      "agent_ok": true,
-      "ci_ok": true
-    },
-    {
-      "repo": "IncidentPilot",
-      "score": 100,
-      "status": "healthy",
-      "agent_ok": true,
-      "ci_ok": true
+      "ci_ok": true,
+      "agents": [
+        {
+          "workflow": "Nightly agent",
+          "path": ".github/workflows/nightly-agent.yml",
+          "cadence_hours": 24.0,
+          "state": "active",
+          "last_run": "2026-12-12T16:40:57Z",
+          "conclusion": "success",
+          "verdict": "ok"
+        }
+      ],
+      "notes": []
     },
     {
       "repo": "DataPipelineAgent",
       "score": 100,
       "status": "healthy",
       "agent_ok": true,
-      "ci_ok": true
+      "ci_ok": true,
+      "agents": [
+        {
+          "workflow": "Nightly agent",
+          "path": ".github/workflows/nightly-agent.yml",
+          "cadence_hours": 24.0,
+          "state": "active",
+          "last_run": "2026-12-12T16:21:43Z",
+          "conclusion": "success",
+          "verdict": "ok"
+        }
+      ],
+      "notes": []
     },
     {
-      "repo": "BoardroomBrief",
-      "score": 80,
-      "status": "healthy",
+      "repo": "dependency-sentinel",
+      "score": 20,
+      "status": "failed",
       "agent_ok": false,
-      "ci_ok": true
+      "ci_ok": true,
+      "agents": [
+        {
+          "workflow": "Dependency Triage",
+          "path": ".github/workflows/triage.yml",
+          "cadence_hours": 24.0,
+          "state": "disabled_inactivity",
+          "last_run": null,
+          "conclusion": "",
+          "verdict": "disabled"
+        }
+      ],
+      "notes": [
+        "Dependency Triage: disabled"
+      ]
+    },
+    {
+      "repo": "fintech-platform-reference",
+      "score": 100,
+      "status": "healthy",
+      "agent_ok": true,
+      "ci_ok": true,
+      "agents": [
+        {
+          "workflow": "Nightly catalog check",
+          "path": ".github/workflows/nightly-agent.yml",
+          "cadence_hours": 24.0,
+          "state": "active",
+          "last_run": "2026-12-12T16:39:11Z",
+          "conclusion": "success",
+          "verdict": "ok"
+        }
+      ],
+      "notes": []
+    },
+    {
+      "repo": "IncidentPilot",
+      "score": 100,
+      "status": "healthy",
+      "agent_ok": true,
+      "ci_ok": true,
+      "agents": [
+        {
+          "workflow": "Nightly agent",
+          "path": ".github/workflows/nightly-agent.yml",
+          "cadence_hours": 24.0,
+          "state": "active",
+          "last_run": "2026-12-12T16:21:17Z",
+          "conclusion": "success",
+          "verdict": "ok"
+        }
+      ],
+      "notes": []
     },
     {
       "repo": "innersource-scorecard",
       "score": 100,
       "status": "healthy",
       "agent_ok": true,
-      "ci_ok": true
+      "ci_ok": true,
+      "agents": [
+        {
+          "workflow": "Nightly agent",
+          "path": ".github/workflows/nightly-agent.yml",
+          "cadence_hours": 24.0,
+          "state": "active",
+          "last_run": "2026-12-12T16:22:19Z",
+          "conclusion": "success",
+          "verdict": "ok"
+        }
+      ],
+      "notes": []
     },
     {
-      "repo": "service-catalog-sync",
+      "repo": "mcp-compliance-grc",
       "score": 100,
       "status": "healthy",
       "agent_ok": true,
-      "ci_ok": true
+      "ci_ok": true,
+      "agents": [
+        {
+          "workflow": "Nightly agent",
+          "path": ".github/workflows/nightly-agent.yml",
+          "cadence_hours": 24.0,
+          "state": "active",
+          "last_run": "2026-12-12T16:45:59Z",
+          "conclusion": "success",
+          "verdict": "ok"
+        }
+      ],
+      "notes": []
+    },
+    {
+      "repo": "mcp-developer-portal",
+      "score": 100,
+      "status": "healthy",
+      "agent_ok": true,
+      "ci_ok": true,
+      "agents": [
+        {
+          "workflow": "Nightly agent",
+          "path": ".github/workflows/nightly-agent.yml",
+          "cadence_hours": 24.0,
+          "state": "active",
+          "last_run": "2026-12-12T16:20:17Z",
+          "conclusion": "success",
+          "verdict": "ok"
+        }
+      ],
+      "notes": []
+    },
+    {
+      "repo": "mcp-incident-intel",
+      "score": 100,
+      "status": "healthy",
+      "agent_ok": true,
+      "ci_ok": true,
+      "agents": [
+        {
+          "workflow": "Nightly agent",
+          "path": ".github/workflows/nightly-agent.yml",
+          "cadence_hours": 24.0,
+          "state": "active",
+          "last_run": "2026-12-12T16:20:44Z",
+          "conclusion": "success",
+          "verdict": "ok"
+        }
+      ],
+      "notes": []
+    },
+    {
+      "repo": "orbit-platform",
+      "score": 100,
+      "status": "healthy",
+      "agent_ok": true,
+      "ci_ok": true,
+      "agents": [
+        {
+          "workflow": "Nightly agent",
+          "path": ".github/workflows/nightly-agent.yml",
+          "cadence_hours": 24.0,
+          "state": "active",
+          "last_run": "2026-12-12T16:32:26Z",
+          "conclusion": "success",
+          "verdict": "ok"
+        }
+      ],
+      "notes": []
+    },
+    {
+      "repo": "platform-conductor",
+      "score": 100,
+      "status": "healthy",
+      "agent_ok": true,
+      "ci_ok": true,
+      "agents": [
+        {
+          "workflow": "Nightly health check",
+          "path": ".github/workflows/nightly-health-check.yml",
+          "cadence_hours": 24.0,
+          "state": "active",
+          "last_run": "2026-12-12T17:27:06Z",
+          "conclusion": "success",
+          "verdict": "ok"
+        },
+        {
+          "workflow": "Weekly platform report",
+          "path": ".github/workflows/weekly-report.yml",
+          "cadence_hours": 168.0,
+          "state": "active",
+          "last_run": "2026-12-07T21:31:21Z",
+          "conclusion": "success",
+          "verdict": "ok"
+        }
+      ],
+      "notes": []
     },
     {
       "repo": "platform-maturity-model",
       "score": 100,
       "status": "healthy",
       "agent_ok": true,
-      "ci_ok": true
+      "ci_ok": true,
+      "agents": [
+        {
+          "workflow": "Nightly agent",
+          "path": ".github/workflows/nightly-agent.yml",
+          "cadence_hours": 24.0,
+          "state": "active",
+          "last_run": "2026-12-12T16:18:12Z",
+          "conclusion": "success",
+          "verdict": "ok"
+        }
+      ],
+      "notes": []
+    },
+    {
+      "repo": "PlatformSLOBoard",
+      "score": 100,
+      "status": "healthy",
+      "agent_ok": true,
+      "ci_ok": true,
+      "agents": [
+        {
+          "workflow": "Nightly agent",
+          "path": ".github/workflows/nightly-agent.yml",
+          "cadence_hours": 24.0,
+          "state": "active",
+          "last_run": "2026-12-12T16:31:44Z",
+          "conclusion": "success",
+          "verdict": "ok"
+        }
+      ],
+      "notes": []
+    },
+    {
+      "repo": "portfolio-assistant",
+      "score": 20,
+      "status": "failed",
+      "agent_ok": false,
+      "ci_ok": true,
+      "agents": [
+        {
+          "workflow": "Rebuild knowledge base",
+          "path": ".github/workflows/build-kb.yml",
+          "cadence_hours": 24.0,
+          "state": "active",
+          "last_run": null,
+          "conclusion": "",
+          "verdict": "never_run"
+        }
+      ],
+      "notes": [
+        "Rebuild knowledge base: never_run"
+      ]
+    },
+    {
+      "repo": "pr-autopilot",
+      "score": 100,
+      "status": "healthy",
+      "agent_ok": true,
+      "ci_ok": true,
+      "agents": [
+        {
+          "workflow": "Nightly agent",
+          "path": ".github/workflows/nightly-agent.yml",
+          "cadence_hours": 24.0,
+          "state": "active",
+          "last_run": "2026-12-12T16:45:06Z",
+          "conclusion": "success",
+          "verdict": "ok"
+        }
+      ],
+      "notes": []
+    },
+    {
+      "repo": "regulatory-change-impact-agent",
+      "score": 100,
+      "status": "healthy",
+      "agent_ok": true,
+      "ci_ok": true,
+      "agents": [
+        {
+          "workflow": "Nightly Assessment",
+          "path": ".github/workflows/nightly.yml",
+          "cadence_hours": 24.0,
+          "state": "active",
+          "last_run": "2026-12-12T19:05:19Z",
+          "conclusion": "success",
+          "verdict": "ok"
+        }
+      ],
+      "notes": []
+    },
+    {
+      "repo": "runbook-gen",
+      "score": 100,
+      "status": "healthy",
+      "agent_ok": true,
+      "ci_ok": true,
+      "agents": [
+        {
+          "workflow": "Nightly agent",
+          "path": ".github/workflows/nightly-agent.yml",
+          "cadence_hours": 24.0,
+          "state": "active",
+          "last_run": "2026-12-12T16:26:48Z",
+          "conclusion": "success",
+          "verdict": "ok"
+        }
+      ],
+      "notes": []
+    },
+    {
+      "repo": "service-catalog-sync",
+      "score": 100,
+      "status": "healthy",
+      "agent_ok": true,
+      "ci_ok": true,
+      "agents": [
+        {
+          "workflow": "Nightly agent",
+          "path": ".github/workflows/nightly-agent.yml",
+          "cadence_hours": 24.0,
+          "state": "active",
+          "last_run": "2026-12-12T16:12:26Z",
+          "conclusion": "success",
+          "verdict": "ok"
+        }
+      ],
+      "notes": []
+    },
+    {
+      "repo": "sports-analytics-for-engineers",
+      "score": 100,
+      "status": "healthy",
+      "agent_ok": true,
+      "ci_ok": true,
+      "agents": [
+        {
+          "workflow": "Nightly agent",
+          "path": ".github/workflows/nightly-agent.yml",
+          "cadence_hours": 24.0,
+          "state": "active",
+          "last_run": "2026-12-12T16:07:43Z",
+          "conclusion": "success",
+          "verdict": "ok"
+        }
+      ],
+      "notes": []
+    },
+    {
+      "repo": "TeamHealthRadar",
+      "score": 100,
+      "status": "healthy",
+      "agent_ok": true,
+      "ci_ok": true,
+      "agents": [
+        {
+          "workflow": "Nightly agent",
+          "path": ".github/workflows/nightly-agent.yml",
+          "cadence_hours": 24.0,
+          "state": "active",
+          "last_run": "2026-12-12T16:38:51Z",
+          "conclusion": "success",
+          "verdict": "ok"
+        }
+      ],
+      "notes": []
+    },
+    {
+      "repo": "TechDebtLedger",
+      "score": 100,
+      "status": "healthy",
+      "agent_ok": true,
+      "ci_ok": true,
+      "agents": [
+        {
+          "workflow": "Nightly agent",
+          "path": ".github/workflows/nightly-agent.yml",
+          "cadence_hours": 24.0,
+          "state": "active",
+          "last_run": "2026-12-12T16:19:23Z",
+          "conclusion": "success",
+          "verdict": "ok"
+        }
+      ],
+      "notes": []
+    },
+    {
+      "repo": "vibe-check-cli",
+      "score": 100,
+      "status": "healthy",
+      "agent_ok": true,
+      "ci_ok": true,
+      "agents": [
+        {
+          "workflow": "Nightly agent",
+          "path": ".github/workflows/nightly-agent.yml",
+          "cadence_hours": 24.0,
+          "state": "active",
+          "last_run": "2026-12-12T16:07:52Z",
+          "conclusion": "success",
+          "verdict": "ok"
+        }
+      ],
+      "notes": []
+    },
+    {
+      "repo": "weekly-platform-intelligence",
+      "score": 100,
+      "status": "healthy",
+      "agent_ok": true,
+      "ci_ok": true,
+      "agents": [
+        {
+          "workflow": "Weekly Platform Intelligence",
+          "path": ".github/workflows/weekly.yml",
+          "cadence_hours": 168.0,
+          "state": "active",
+          "last_run": "2026-12-07T22:40:21Z",
+          "conclusion": "success",
+          "verdict": "ok"
+        }
+      ],
+      "notes": []
     }
   ]
 }

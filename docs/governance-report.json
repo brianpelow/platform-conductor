@@ -1,40 +1,231 @@
 {
-  "generated_at": "2026-05-01T15:57:41.940012+00:00",
-  "date": "2026-05-01",
-  "avg_score": 96.4,
-  "governance_level": 5,
-  "governance_level_name": "Optimizing",
-  "repo_count": 22,
-  "fully_compliant": 20,
-  "mostly_compliant": 2,
-  "non_compliant": 0,
+  "generated_at": "2026-12-13T13:01:00.481734+00:00",
+  "date": "2026-12-13",
+  "avg_score": 78.8,
+  "governance_level": 4,
+  "governance_level_name": "Measured",
+  "repo_count": 44,
+  "not_scored": [],
+  "fully_compliant": 22,
+  "mostly_compliant": 12,
+  "non_compliant": 10,
   "top_gaps": [
     "CHANGELOG updated in last 30 days",
-    "CI workflow configured",
     "Nightly agent configured",
-    "Test suite present"
+    "Test suite present",
+    "ADR directory present",
+    "CONTRIBUTING.md present"
   ],
   "repos": [
     {
-      "repo": "pr-autopilot",
+      "repo": "ai-authorship-ledger",
+      "score": 75,
+      "level": "mostly-compliant",
+      "passed": 6,
+      "failed": [
+        "CHANGELOG updated in last 30 days",
+        "Nightly agent configured"
+      ]
+    },
+    {
+      "repo": "ai-governance-framework",
+      "score": 65,
+      "level": "non-compliant",
+      "passed": 6,
+      "failed": [
+        "Nightly agent configured",
+        "Test suite present"
+      ]
+    },
+    {
+      "repo": "ai-incident-war-room",
+      "score": 35,
+      "level": "non-compliant",
+      "passed": 3,
+      "failed": [
+        "ADR directory present",
+        "CHANGELOG updated in last 30 days",
+        "CONTRIBUTING.md present",
+        "Nightly agent configured",
+        "Test suite present"
+      ]
+    },
+    {
+      "repo": "ai-model-autopsy",
+      "score": 85,
+      "level": "mostly-compliant",
+      "passed": 7,
+      "failed": [
+        "Nightly agent configured"
+      ]
+    },
+    {
+      "repo": "ai-regulation-tracker",
+      "score": 90,
+      "level": "fully-compliant",
+      "passed": 7,
+      "failed": [
+        "ADR directory present"
+      ]
+    },
+    {
+      "repo": "BoardroomBrief",
+      "score": 90,
+      "level": "fully-compliant",
+      "passed": 7,
+      "failed": [
+        "CHANGELOG updated in last 30 days"
+      ]
+    },
+    {
+      "repo": "brianpelow",
+      "score": 40,
+      "level": "non-compliant",
+      "passed": 3,
+      "failed": [
+        "CODEOWNERS defined",
+        "ADR directory present",
+        "CHANGELOG updated in last 30 days",
+        "CONTRIBUTING.md present",
+        "Test suite present"
+      ]
+    },
+    {
+      "repo": "brianpelow.github.io",
+      "score": 50,
+      "level": "non-compliant",
+      "passed": 4,
+      "failed": [
+        "ADR directory present",
+        "CHANGELOG updated in last 30 days",
+        "CONTRIBUTING.md present",
+        "Test suite present"
+      ]
+    },
+    {
+      "repo": "cab-automation",
+      "score": 80,
+      "level": "mostly-compliant",
+      "passed": 6,
+      "failed": [
+        "ADR directory present",
+        "CHANGELOG updated in last 30 days"
+      ]
+    },
+    {
+      "repo": "code-compliance-auditor",
       "score": 100,
       "level": "fully-compliant",
       "passed": 8,
       "failed": []
     },
     {
-      "repo": "runbook-gen",
-      "score": 100,
+      "repo": "code-roast",
+      "score": 90,
       "level": "fully-compliant",
-      "passed": 8,
-      "failed": []
+      "passed": 7,
+      "failed": [
+        "CHANGELOG updated in last 30 days"
+      ]
     },
     {
-      "repo": "mcp-incident-intel",
-      "score": 100,
+      "repo": "compliance-chaos-engineer",
+      "score": 85,
+      "level": "mostly-compliant",
+      "passed": 7,
+      "failed": [
+        "Nightly agent configured"
+      ]
+    },
+    {
+      "repo": "cto-interview-simulator",
+      "score": 35,
+      "level": "non-compliant",
+      "passed": 3,
+      "failed": [
+        "ADR directory present",
+        "CHANGELOG updated in last 30 days",
+        "CONTRIBUTING.md present",
+        "Nightly agent configured",
+        "Test suite present"
+      ]
+    },
+    {
+      "repo": "DataPipelineAgent",
+      "score": 90,
       "level": "fully-compliant",
-      "passed": 8,
-      "failed": []
+      "passed": 7,
+      "failed": [
+        "CHANGELOG updated in last 30 days"
+      ]
+    },
+    {
+      "repo": "dependency-sentinel",
+      "score": 75,
+      "level": "mostly-compliant",
+      "passed": 6,
+      "failed": [
+        "CHANGELOG updated in last 30 days",
+        "Nightly agent configured"
+      ]
+    },
+    {
+      "repo": "engineering-operating-model",
+      "score": 65,
+      "level": "non-compliant",
+      "passed": 6,
+      "failed": [
+        "Nightly agent configured",
+        "Test suite present"
+      ]
+    },
+    {
+      "repo": "fintech-platform-reference",
+      "score": 70,
+      "level": "mostly-compliant",
+      "passed": 6,
+      "failed": [
+        "CHANGELOG updated in last 30 days",
+        "Test suite present"
+      ]
+    },
+    {
+      "repo": "genai-trace-conformance",
+      "score": 85,
+      "level": "mostly-compliant",
+      "passed": 7,
+      "failed": [
+        "Nightly agent configured"
+      ]
+    },
+    {
+      "repo": "IncidentPilot",
+      "score": 90,
+      "level": "fully-compliant",
+      "passed": 7,
+      "failed": [
+        "CHANGELOG updated in last 30 days"
+      ]
+    },
+    {
+      "repo": "innersource-scorecard",
+      "score": 90,
+      "level": "fully-compliant",
+      "passed": 7,
+      "failed": [
+        "CHANGELOG updated in last 30 days"
+      ]
+    },
+    {
+      "repo": "integrated-strategy",
+      "score": 55,
+      "level": "non-compliant",
+      "passed": 5,
+      "failed": [
+        "ADR directory present",
+        "Nightly agent configured",
+        "Test suite present"
+      ]
     },
     {
       "repo": "mcp-compliance-grc",
@@ -51,63 +242,27 @@
       "failed": []
     },
     {
-      "repo": "TeamHealthRadar",
-      "score": 100,
-      "level": "fully-compliant",
-      "passed": 8,
-      "failed": []
+      "repo": "mcp-evidence-ledger",
+      "score": 75,
+      "level": "mostly-compliant",
+      "passed": 6,
+      "failed": [
+        "CHANGELOG updated in last 30 days",
+        "Nightly agent configured"
+      ]
     },
     {
-      "repo": "PlatformSLOBoard",
-      "score": 100,
-      "level": "fully-compliant",
-      "passed": 8,
-      "failed": []
+      "repo": "mcp-governance-gateway",
+      "score": 75,
+      "level": "mostly-compliant",
+      "passed": 6,
+      "failed": [
+        "CHANGELOG updated in last 30 days",
+        "Nightly agent configured"
+      ]
     },
     {
-      "repo": "TechDebtLedger",
-      "score": 100,
-      "level": "fully-compliant",
-      "passed": 8,
-      "failed": []
-    },
-    {
-      "repo": "IncidentPilot",
-      "score": 100,
-      "level": "fully-compliant",
-      "passed": 8,
-      "failed": []
-    },
-    {
-      "repo": "DataPipelineAgent",
-      "score": 100,
-      "level": "fully-compliant",
-      "passed": 8,
-      "failed": []
-    },
-    {
-      "repo": "BoardroomBrief",
-      "score": 100,
-      "level": "fully-compliant",
-      "passed": 8,
-      "failed": []
-    },
-    {
-      "repo": "innersource-scorecard",
-      "score": 100,
-      "level": "fully-compliant",
-      "passed": 8,
-      "failed": []
-    },
-    {
-      "repo": "service-catalog-sync",
-      "score": 100,
-      "level": "fully-compliant",
-      "passed": 8,
-      "failed": []
-    },
-    {
-      "repo": "platform-maturity-model",
+      "repo": "mcp-incident-intel",
       "score": 100,
       "level": "fully-compliant",
       "passed": 8,
@@ -115,17 +270,22 @@
     },
     {
       "repo": "orbit-platform",
-      "score": 100,
+      "score": 90,
       "level": "fully-compliant",
-      "passed": 8,
-      "failed": []
+      "passed": 7,
+      "failed": [
+        "CHANGELOG updated in last 30 days"
+      ]
     },
     {
-      "repo": "cab-automation",
-      "score": 100,
-      "level": "fully-compliant",
-      "passed": 8,
-      "failed": []
+      "repo": "otel-pipeline-workbench",
+      "score": 75,
+      "level": "mostly-compliant",
+      "passed": 6,
+      "failed": [
+        "CHANGELOG updated in last 30 days",
+        "Nightly agent configured"
+      ]
     },
     {
       "repo": "platform-conductor",
@@ -135,7 +295,37 @@
       "failed": []
     },
     {
-      "repo": "vibe-check-cli",
+      "repo": "platform-engineering-thesis",
+      "score": 65,
+      "level": "non-compliant",
+      "passed": 6,
+      "failed": [
+        "Nightly agent configured",
+        "Test suite present"
+      ]
+    },
+    {
+      "repo": "platform-maturity-assessment",
+      "score": 35,
+      "level": "non-compliant",
+      "passed": 3,
+      "failed": [
+        "ADR directory present",
+        "CHANGELOG updated in last 30 days",
+        "CONTRIBUTING.md present",
+        "Nightly agent configured",
+        "Test suite present"
+      ]
+    },
+    {
+      "repo": "platform-maturity-model",
+      "score": 100,
+      "level": "fully-compliant",
+      "passed": 8,
+      "failed": []
+    },
+    {
+      "repo": "PlatformSLOBoard",
       "score": 90,
       "level": "fully-compliant",
       "passed": 7,
@@ -144,7 +334,57 @@
       ]
     },
     {
-      "repo": "code-roast",
+      "repo": "portfolio-assistant",
+      "score": 35,
+      "level": "non-compliant",
+      "passed": 3,
+      "failed": [
+        "ADR directory present",
+        "CHANGELOG updated in last 30 days",
+        "CONTRIBUTING.md present",
+        "Nightly agent configured",
+        "Test suite present"
+      ]
+    },
+    {
+      "repo": "pr-autopilot",
+      "score": 90,
+      "level": "fully-compliant",
+      "passed": 7,
+      "failed": [
+        "CHANGELOG updated in last 30 days"
+      ]
+    },
+    {
+      "repo": "regulatory-change-impact-agent",
+      "score": 90,
+      "level": "fully-compliant",
+      "passed": 7,
+      "failed": [
+        "CHANGELOG updated in last 30 days"
+      ]
+    },
+    {
+      "repo": "repoforge",
+      "score": 75,
+      "level": "mostly-compliant",
+      "passed": 6,
+      "failed": [
+        "CHANGELOG updated in last 30 days",
+        "Nightly agent configured"
+      ]
+    },
+    {
+      "repo": "runbook-gen",
+      "score": 90,
+      "level": "fully-compliant",
+      "passed": 7,
+      "failed": [
+        "CHANGELOG updated in last 30 days"
+      ]
+    },
+    {
+      "repo": "service-catalog-sync",
       "score": 90,
       "level": "fully-compliant",
       "passed": 7,
@@ -162,22 +402,38 @@
       ]
     },
     {
-      "repo": "fintech-platform-reference",
-      "score": 80,
-      "level": "mostly-compliant",
+      "repo": "TeamHealthRadar",
+      "score": 100,
+      "level": "fully-compliant",
+      "passed": 8,
+      "failed": []
+    },
+    {
+      "repo": "TechDebtLedger",
+      "score": 90,
+      "level": "fully-compliant",
       "passed": 7,
       "failed": [
-        "Test suite present"
+        "CHANGELOG updated in last 30 days"
       ]
     },
     {
-      "repo": "repoforge",
-      "score": 70,
+      "repo": "vibe-check-cli",
+      "score": 90,
+      "level": "fully-compliant",
+      "passed": 7,
+      "failed": [
+        "CHANGELOG updated in last 30 days"
+      ]
+    },
+    {
+      "repo": "weekly-platform-intelligence",
+      "score": 80,
       "level": "mostly-compliant",
       "passed": 6,
       "failed": [
-        "CI workflow configured",
-        "Nightly agent configured"
+        "ADR directory present",
+        "CHANGELOG updated in last 30 days"
       ]
     }
   ]
