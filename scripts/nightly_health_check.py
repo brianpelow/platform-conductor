@@ -61,19 +61,6 @@ def run_health_check() -> None:
         print(f"[conductor] Opened {issues_opened} failure issue(s)")
 
 
-def refresh_changelog() -> None:
-    changelog = REPO_ROOT / "CHANGELOG.md"
-    if not changelog.exists():
-        return
-    today = date.today().isoformat()
-    content = changelog.read_text()
-    if today not in content:
-        content = content.replace(
-            "## [Unreleased]", f"## [Unreleased]\n\n_Last checked: {today}_", 1
-        )
-        changelog.write_text(content)
-
-
 def run_governance() -> None:
     import subprocess
     import sys
@@ -84,5 +71,4 @@ def run_governance() -> None:
 if __name__ == "__main__":
     print(f"[conductor] Starting nightly health check - {date.today().isoformat()}")
     run_health_check()
-    refresh_changelog()
     print("[conductor] Done.")
