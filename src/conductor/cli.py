@@ -25,7 +25,7 @@ console = Console()
 def status(
     output_json: bool = typer.Option(False, "--json", help="Output as JSON"),
 ) -> None:
-    """Show current health of all 15 portfolio repos."""
+    """Show current health of the 15 monitored repos."""
     config = ConductorConfig.from_env()
     monitor = GitHubMonitor(config)
 
