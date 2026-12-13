@@ -2,9 +2,10 @@
 
 import tempfile
 from pathlib import Path
+
 from conductor.governance.scorecard import (
-    score_repo_governance, compute_platform_governance,
-    RepoGovernanceScore, PlatformGovernanceReport
+    compute_platform_governance,
+    score_repo_governance,
 )
 
 
@@ -13,10 +14,19 @@ def make_compliant_repo(tmpdir: str) -> Path:
     (path / ".github").mkdir()
     (path / ".github" / "CODEOWNERS").write_text("* @brianpelow")
     (path / ".github" / "workflows").mkdir()
-    (path / ".github" / "workflows" / "ci.yml").write_text("name: CI\non:\n  push:\njobs:\n  test:\n    runs-on: ubuntu-latest\n    steps:\n      - run: pytest\n")
-    (path / ".github" / "workflows" / "nightly-agent.yml").write_text("name: Nightly\non:\n  schedule:\n    - cron: '0 2 * * *'\njobs:\n  agent:\n    runs-on: ubuntu-latest\n")
+    (path / ".github" / "workflows" / "ci.yml").write_text(
+        "name: CI\non:\n  push:\njobs:\n  test:\n    runs-on: ubuntu-latest\n    steps:\n      "
+        "- run: pytest\n"
+    )
+    (path / ".github" / "workflows" / "nightly-agent.yml").write_text(
+        "name: Nightly\non:\n  schedule:\n    - cron: '0 2 * * *'\njobs:\n  agent:\n    "
+        "runs-on: ubuntu-latest\n"
+    )
     (path / "docs" / "adr").mkdir(parents=True)
-    (path / "CHANGELOG.md").write_text(f"# Changelog\n\n## [0.1.0] - {__import__('datetime').date.today().isoformat()}\n\n### Added\n- Initial release")
+    (path / "CHANGELOG.md").write_text(
+        f"# Changelog\n\n## [0.1.0] - {__import__('datetime').date.today().isoformat()}\n\n### "
+        "Added\n- Initial release"
+    )
     (path / "CONTRIBUTING.md").write_text("# Contributing")
     (path / "LICENSE").write_text("Apache 2.0")
     (path / "tests").mkdir()
@@ -45,7 +55,9 @@ def test_partial_compliance() -> None:
         path = Path(tmpdir)
         (path / "LICENSE").write_text("Apache 2.0")
         (path / "CONTRIBUTING.md").write_text("# Contributing")
-        (path / "CHANGELOG.md").write_text(f"# Changelog\n\n## [0.1.0] - {__import__('datetime').date.today().isoformat()}")
+        (path / "CHANGELOG.md").write_text(
+            f"# Changelog\n\n## [0.1.0] - {__import__('datetime').date.today().isoformat()}"
+        )
         score = score_repo_governance(path, "partial-repo")
         assert 0 < score.total < 100
         assert score.level in ("non-compliant", "mostly-compliant")

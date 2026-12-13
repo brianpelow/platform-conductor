@@ -2,13 +2,20 @@
 
 from conductor.core.config import ConductorConfig
 from conductor.core.models import RepoHealth
-from conductor.reporters.weekly import compute_platform_health, generate_weekly_narrative, format_discussion_post
+from conductor.reporters.weekly import (
+    compute_platform_health,
+    format_discussion_post,
+    generate_weekly_narrative,
+)
 
 
 def make_repo_health(repo: str, score: int = 90, status: str = "healthy") -> RepoHealth:
     return RepoHealth(
-        repo=repo, health_score=score, status=status,
-        agent_succeeded=score >= 80, ci_succeeded=True,
+        repo=repo,
+        health_score=score,
+        status=status,
+        agent_succeeded=score >= 80,
+        ci_succeeded=True,
     )
 
 

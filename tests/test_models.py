@@ -1,6 +1,6 @@
 """Tests for conductor data models."""
 
-from conductor.core.models import WorkflowRun, RepoHealth, PlatformHealth
+from conductor.core.models import PlatformHealth, RepoHealth, WorkflowRun
 
 
 def test_workflow_run_succeeded() -> None:
@@ -16,7 +16,9 @@ def test_workflow_run_failed() -> None:
 
 
 def test_workflow_run_is_agent() -> None:
-    run = WorkflowRun(repo="test", workflow="Nightly agent", status="completed", conclusion="success")
+    run = WorkflowRun(
+        repo="test", workflow="Nightly agent", status="completed", conclusion="success"
+    )
     assert run.is_agent is True
 
 

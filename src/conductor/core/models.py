@@ -3,7 +3,6 @@
 from __future__ import annotations
 
 from pydantic import BaseModel, Field
-from typing import Optional
 
 
 class WorkflowRun(BaseModel):
@@ -34,7 +33,7 @@ class RepoHealth(BaseModel):
     """Health status for a single repository."""
 
     repo: str
-    last_agent_run: Optional[str] = None
+    last_agent_run: str | None = None
     agent_succeeded: bool = False
     ci_succeeded: bool = False
     open_issues: int = 0

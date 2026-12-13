@@ -3,19 +3,23 @@
 from __future__ import annotations
 
 import json
-from datetime import datetime, timezone
+from datetime import UTC, datetime
 from pathlib import Path
 
 import typer
 from rich.console import Console
-from rich.table import Table
 from rich.panel import Panel
+from rich.table import Table
 
+from conductor.agents.failure_detector import detect_failures, open_failure_issue
 from conductor.core.config import ConductorConfig
 from conductor.monitors.github import GitHubMonitor
-from conductor.agents.failure_detector import detect_failures, open_failure_issue
-from conductor.reporters.weekly import compute_platform_health, generate_weekly_narrative, format_discussion_post
 from conductor.reporters.discussions import post_to_discussions
+from conductor.reporters.weekly import (
+    compute_platform_health,
+    format_discussion_post,
+    generate_weekly_narrative,
+)
 
 app = typer.Typer(name="conductor", help="Platform meta-orchestrator for brianpelow portfolio.")
 console = Console()
@@ -37,14 +41,22 @@ def status(
         print(json.dumps(platform.model_dump(), indent=2))
         return
 
-    score_color = "green" if platform.platform_score >= 80 else "yellow" if platform.platform_score >= 60 else "red"
-    console.print(Panel.fit(
-        f"Platform score: [{score_color}]{platform.platform_score}/100[/{score_color}]\n"
-        f"Healthy: [green]{platform.healthy_repos}[/green] / {platform.total_repos} repos\n"
-        f"Failures: [red]{platform.failed_repos}[/red]",
-        title="Platform Health",
-        border_style="blue",
-    ))
+    score_color = (
+        "green"
+        if platform.platform_score >= 80
+        else "yellow"
+        if platform.platform_score >= 60
+        else "red"
+    )
+    console.print(
+        Panel.fit(
+            f"Platform score: [{score_color}]{platform.platform_score}/100[/{score_color}]\n"
+            f"Healthy: [green]{platform.healthy_repos}[/green] / {platform.total_repos} repos\n"
+            f"Failures: [red]{platform.failed_repos}[/red]",
+            title="Platform Health",
+            border_style="blue",
+        )
+    )
 
     table = Table(border_style="dim")
     table.add_column("Repo", style="cyan")
@@ -79,7 +91,7 @@ def report(
     narrative = generate_weekly_narrative(platform, config)
     platform.weekly_narrative = narrative
 
-    date = datetime.now(timezone.utc).strftime("%Y-%m-%d")
+    date = datetime.now(UTC).strftime("%Y-%m-%d")
     discussion_body = format_discussion_post(platform, narrative)
 
     if output:
@@ -97,7 +109,9 @@ def report(
         if success:
             console.print("[green]✓[/green] Posted to GitHub Discussions")
         else:
-            console.print("[yellow]⚠[/yellow] Could not post to Discussions (check token permissions)")
+            console.print(
+                "[yellow]⚠[/yellow] Could not post to Discussions (check token permissions)"
+            )
 
 
 @app.command("issues")

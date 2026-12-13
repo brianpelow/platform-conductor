@@ -2,11 +2,9 @@
 
 from __future__ import annotations
 
-import os
-from datetime import datetime, timezone
-from pathlib import Path
 from dataclasses import dataclass, field
-
+from datetime import UTC, datetime
+from pathlib import Path
 
 CHECKS = {
     "codeowners": ("CODEOWNERS defined", 10),
@@ -23,6 +21,7 @@ CHECKS = {
 @dataclass
 class RepoGovernanceScore:
     """Governance score for a single repository."""
+
     repo: str
     total: int = 0
     checks_passed: list[str] = field(default_factory=list)
@@ -37,6 +36,7 @@ class RepoGovernanceScore:
 @dataclass
 class PlatformGovernanceReport:
     """Platform-wide governance report."""
+
     generated_at: str = ""
     repo_count: int = 0
     avg_score: float = 0.0
@@ -54,10 +54,9 @@ def score_repo_governance(repo_path: Path, repo_name: str) -> RepoGovernanceScor
     score = RepoGovernanceScore(repo=repo_name)
 
     # CODEOWNERS
-    has_codeowners = (
-        (repo_path / ".github" / "CODEOWNERS").exists() or
-        (repo_path / "CODEOWNERS").exists()
-    )
+    has_codeowners = (repo_path / ".github" / "CODEOWNERS").exists() or (
+        repo_path / "CODEOWNERS"
+    ).exists()
     _apply(score, "codeowners", has_codeowners)
 
     # ADR directory
@@ -69,7 +68,8 @@ def score_repo_governance(repo_path: Path, repo_name: str) -> RepoGovernanceScor
     changelog_fresh = False
     if changelog.exists():
         import re
-        from datetime import date, timedelta
+        from datetime import date
+
         content = changelog.read_text(errors="ignore")
         dates = re.findall(r"\d{4}-\d{2}-\d{2}", content)
         if dates:
@@ -110,9 +110,11 @@ def score_repo_governance(repo_path: Path, repo_name: str) -> RepoGovernanceScor
     _apply(score, "license", has_license)
 
     # Tests
-    has_tests = (repo_path / "tests").exists() and any(
-        f for f in (repo_path / "tests").rglob("test_*.py")
-    ) if (repo_path / "tests").exists() else False
+    has_tests = (
+        (repo_path / "tests").exists() and any(f for f in (repo_path / "tests").rglob("test_*.py"))
+        if (repo_path / "tests").exists()
+        else False
+    )
     _apply(score, "tests_present", has_tests)
 
     # Determine level
@@ -138,7 +140,7 @@ def _apply(score: RepoGovernanceScore, check: str, passed: bool) -> None:
 def compute_platform_governance(repo_paths: list[tuple[str, Path]]) -> PlatformGovernanceReport:
     """Compute governance report across all repos."""
     report = PlatformGovernanceReport(
-        generated_at=datetime.now(timezone.utc).isoformat(),
+        generated_at=datetime.now(UTC).isoformat(),
         repo_count=len(repo_paths),
     )
 

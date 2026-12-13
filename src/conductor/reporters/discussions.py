@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import httpx
+
 from conductor.core.config import ConductorConfig
 
 
@@ -32,13 +33,23 @@ def post_to_discussions(title: str, body: str, config: ConductorConfig) -> bool:
                     "Authorization": f"Bearer {config.github_token}",
                     "Content-Type": "application/json",
                 },
-                json={"query": query, "variables": {
-                    "repoId": repo_id, "categoryId": category_id,
-                    "title": title, "body": body,
-                }},
+                json={
+                    "query": query,
+                    "variables": {
+                        "repoId": repo_id,
+                        "categoryId": category_id,
+                        "title": title,
+                        "body": body,
+                    },
+                },
             )
             data = response.json()
-            url = data.get("data", {}).get("createDiscussion", {}).get("discussion", {}).get("url", "")
+            url = (
+                data.get("data", {})
+                .get("createDiscussion", {})
+                .get("discussion", {})
+                .get("url", "")
+            )
             if url:
                 print(f"[discussions] Posted: {url}")
                 return True
@@ -54,7 +65,12 @@ def _get_repo_id(config: ConductorConfig) -> str:
             response = client.post(
                 "https://api.github.com/graphql",
                 headers={"Authorization": f"Bearer {config.github_token}"},
-                json={"query": f'{{ repository(owner: "{config.org}", name: "platform-conductor") {{ id }} }}'},
+                json={
+                    "query": (
+                        f'{{ repository(owner: "{config.org}", name: "platform-conductor") '
+                        f"{{ id }} }}"
+                    )
+                },
             )
             return response.json().get("data", {}).get("repository", {}).get("id", "")
     except Exception:
@@ -67,11 +83,25 @@ def _get_discussion_category(repo_id: str, config: ConductorConfig) -> str:
             response = client.post(
                 "https://api.github.com/graphql",
                 headers={"Authorization": f"Bearer {config.github_token}"},
-                json={"query": f'{{ repository(owner: "{config.org}", name: "platform-conductor") {{ discussionCategories(first: 10) {{ nodes {{ id name }} }} }} }}'},
+                json={
+                    "query": (
+                        f'{{ repository(owner: "{config.org}", name: "platform-conductor") '
+                        f"{{ discussionCategories(first: 10) {{ nodes {{ id name }} }} }} }}"
+                    )
+                },
             )
-            categories = response.json().get("data", {}).get("repository", {}).get("discussionCategories", {}).get("nodes", [])
+            categories = (
+                response.json()
+                .get("data", {})
+                .get("repository", {})
+                .get("discussionCategories", {})
+                .get("nodes", [])
+            )
             for cat in categories:
-                if "general" in cat.get("name", "").lower() or "announce" in cat.get("name", "").lower():
+                if (
+                    "general" in cat.get("name", "").lower()
+                    or "announce" in cat.get("name", "").lower()
+                ):
                     return cat["id"]
             return categories[0]["id"] if categories else ""
     except Exception:
