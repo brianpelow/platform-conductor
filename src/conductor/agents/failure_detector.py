@@ -1,10 +1,11 @@
-"""Failure detector â€” opens GitHub issues when agent runs fail."""
+"""Failure detector - opens GitHub issues when agent runs fail."""
 
 from __future__ import annotations
 
 import httpx
-from conductor.core.models import RepoHealth
+
 from conductor.core.config import ConductorConfig
+from conductor.core.models import RepoHealth
 
 
 def detect_failures(repo_health: list[RepoHealth]) -> list[RepoHealth]:
@@ -18,7 +19,7 @@ def open_failure_issue(repo: str, health: RepoHealth, config: ConductorConfig) -
         print(f"[mock] Would open issue on {repo}: agent run failed")
         return True
     try:
-        title = f"[platform-conductor] Nightly agent failure detected â€” {repo}"
+        title = f"[platform-conductor] Nightly agent failure detected - {repo}"
         body = f"""## Nightly agent failure
 
 The platform-conductor detected that the nightly agent workflow failed or did not run in the last 26 hours.

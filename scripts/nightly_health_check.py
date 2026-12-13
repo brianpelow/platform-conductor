@@ -1,10 +1,10 @@
-"""Nightly health check â€” monitors all 15 portfolio repos."""
+"""Nightly health check - monitors all 15 portfolio repos."""
 
 from __future__ import annotations
 
 import json
 import sys
-from datetime import date, datetime, timezone
+from datetime import UTC, date, datetime
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).parent.parent / "src"))
@@ -13,9 +13,9 @@ REPO_ROOT = Path(__file__).parent.parent
 
 
 def run_health_check() -> None:
+    from conductor.agents.failure_detector import detect_failures, open_failure_issue
     from conductor.core.config import ConductorConfig
     from conductor.monitors.github import GitHubMonitor
-    from conductor.agents.failure_detector import detect_failures, open_failure_issue
     from conductor.reporters.weekly import compute_platform_health
 
     config = ConductorConfig.from_env()
@@ -30,7 +30,7 @@ def run_health_check() -> None:
             issues_opened += 1
 
     report = {
-        "generated_at": datetime.now(timezone.utc).isoformat(),
+        "generated_at": datetime.now(UTC).isoformat(),
         "date": date.today().isoformat(),
         "platform_score": platform.platform_score,
         "healthy_repos": platform.healthy_repos,
@@ -39,8 +39,13 @@ def run_health_check() -> None:
         "failures": platform.failures,
         "issues_opened": issues_opened,
         "repos": [
-            {"repo": r.repo, "score": r.health_score, "status": r.status,
-             "agent_ok": r.agent_succeeded, "ci_ok": r.ci_succeeded}
+            {
+                "repo": r.repo,
+                "score": r.health_score,
+                "status": r.status,
+                "agent_ok": r.agent_succeeded,
+                "ci_ok": r.ci_succeeded,
+            }
             for r in repo_health
         ],
     }
@@ -48,7 +53,10 @@ def run_health_check() -> None:
     out = REPO_ROOT / "docs" / "health-report.json"
     out.parent.mkdir(exist_ok=True)
     out.write_text(json.dumps(report, indent=2))
-    print(f"[conductor] Health check complete â€” score: {platform.platform_score}/100, failures: {len(platform.failures)}")
+    print(
+        f"[conductor] Health check complete - score: {platform.platform_score}/100, failures: "
+        f"{len(platform.failures)}"
+    )
     if issues_opened:
         print(f"[conductor] Opened {issues_opened} failure issue(s)")
 
@@ -60,13 +68,17 @@ def refresh_changelog() -> None:
     today = date.today().isoformat()
     content = changelog.read_text()
     if today not in content:
-        content = content.replace("## [Unreleased]", f"## [Unreleased]\n\n_Last checked: {today}_", 1)
+        content = content.replace(
+            "## [Unreleased]", f"## [Unreleased]\n\n_Last checked: {today}_", 1
+        )
         changelog.write_text(content)
 
 
 def run_governance() -> None:
-    import subprocess, sys
-    subprocess.run([sys.executable, str(Path(__file__).parent / 'governance_report.py')])
+    import subprocess
+    import sys
+
+    subprocess.run([sys.executable, str(Path(__file__).parent / "governance_report.py")])
 
 
 if __name__ == "__main__":

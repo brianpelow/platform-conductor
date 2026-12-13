@@ -3,7 +3,7 @@
 from __future__ import annotations
 
 import sys
-from datetime import date, datetime, timezone
+from datetime import date
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).parent.parent / "src"))
@@ -14,8 +14,12 @@ REPO_ROOT = Path(__file__).parent.parent
 def run_weekly_report() -> None:
     from conductor.core.config import ConductorConfig
     from conductor.monitors.github import GitHubMonitor
-    from conductor.reporters.weekly import compute_platform_health, generate_weekly_narrative, format_discussion_post
     from conductor.reporters.discussions import post_to_discussions
+    from conductor.reporters.weekly import (
+        compute_platform_health,
+        format_discussion_post,
+        generate_weekly_narrative,
+    )
 
     config = ConductorConfig.from_env()
     monitor = GitHubMonitor(config)

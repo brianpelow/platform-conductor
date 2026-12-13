@@ -2,12 +2,13 @@
 
 from __future__ import annotations
 
-from datetime import datetime, timedelta, timezone
+from datetime import UTC, datetime, timedelta
 from typing import Any
+
 import httpx
 
-from conductor.core.models import WorkflowRun, RepoHealth
 from conductor.core.config import ConductorConfig
+from conductor.core.models import RepoHealth, WorkflowRun
 
 
 class GitHubMonitor:
@@ -29,7 +30,7 @@ class GitHubMonitor:
         if not self.config.has_github:
             return _mock_runs(repo)
         try:
-            since = (datetime.now(timezone.utc) - timedelta(hours=hours)).strftime("%Y-%m-%dT%H:%M:%SZ")
+            since = (datetime.now(UTC) - timedelta(hours=hours)).strftime("%Y-%m-%dT%H:%M:%SZ")
             with httpx.Client(timeout=30, headers=self._headers()) as client:
                 response = client.get(
                     f"{self.BASE_URL}/repos/{self.config.org}/{repo}/actions/runs",
@@ -90,11 +91,24 @@ def _parse_run(repo: str, data: dict[str, Any]) -> WorkflowRun:
 
 
 def _mock_runs(repo: str) -> list[WorkflowRun]:
-    from datetime import datetime, timezone
-    now = datetime.now(timezone.utc).isoformat()
+    from datetime import datetime
+
+    now = datetime.now(UTC).isoformat()
     return [
-        WorkflowRun(repo=repo, workflow="Nightly agent", status="completed",
-                    conclusion="success", run_id=1, created_at=now),
-        WorkflowRun(repo=repo, workflow="CI", status="completed",
-                    conclusion="success", run_id=2, created_at=now),
+        WorkflowRun(
+            repo=repo,
+            workflow="Nightly agent",
+            status="completed",
+            conclusion="success",
+            run_id=1,
+            created_at=now,
+        ),
+        WorkflowRun(
+            repo=repo,
+            workflow="CI",
+            status="completed",
+            conclusion="success",
+            run_id=2,
+            created_at=now,
+        ),
     ]
