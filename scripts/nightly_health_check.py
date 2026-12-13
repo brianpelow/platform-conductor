@@ -1,4 +1,4 @@
-"""Nightly health check - monitors all 15 portfolio repos."""
+"""Nightly health check - discovers every repo with a scheduled agent and checks each one."""
 
 from __future__ import annotations
 
@@ -15,12 +15,19 @@ REPO_ROOT = Path(__file__).parent.parent
 def run_health_check() -> None:
     from conductor.agents.failure_detector import detect_failures, open_failure_issue
     from conductor.core.config import ConductorConfig
+    from conductor.core.discovery import DiscoveryError
     from conductor.monitors.github import GitHubMonitor
     from conductor.reporters.weekly import compute_platform_health
 
     config = ConductorConfig.from_env()
     monitor = GitHubMonitor(config)
-    repo_health = monitor.check_all_repos()
+    try:
+        repo_health = monitor.check_all_repos()
+    except DiscoveryError as exc:
+        # Fail the run visibly. Publishing yesterday's numbers, or sample
+        # numbers, as today's would be worse than publishing nothing.
+        print(f"[conductor] Discovery failed: {exc}")
+        sys.exit(1)
     platform = compute_platform_health(repo_health, config)
 
     failures = detect_failures(repo_health)
@@ -36,6 +43,10 @@ def run_health_check() -> None:
         "healthy_repos": platform.healthy_repos,
         "failed_repos": platform.failed_repos,
         "total_repos": platform.total_repos,
+        "repos_scanned": len(monitor.discovery.repos) if monitor.discovery else None,
+        "scheduled_agents": platform.scheduled_agents,
+        "unreadable_repos": platform.skipped_repos,
+        "source": "sample" if not config.has_github else "github",
         "failures": platform.failures,
         "issues_opened": issues_opened,
         "repos": [
@@ -45,10 +56,15 @@ def run_health_check() -> None:
                 "status": r.status,
                 "agent_ok": r.agent_succeeded,
                 "ci_ok": r.ci_succeeded,
+                "agents": [a.model_dump() for a in r.agents],
+                "notes": r.notes,
             }
             for r in repo_health
         ],
     }
+
+    if monitor.discovery:
+        run_governance(monitor.discovery.repos, config.org)
 
     out = REPO_ROOT / "docs" / "health-report.json"
     out.parent.mkdir(exist_ok=True)
@@ -61,11 +77,14 @@ def run_health_check() -> None:
         print(f"[conductor] Opened {issues_opened} failure issue(s)")
 
 
-def run_governance() -> None:
+def run_governance(repos: list[str], org: str) -> None:
     import subprocess
-    import sys
 
-    subprocess.run([sys.executable, str(Path(__file__).parent / "governance_report.py")])
+    result = subprocess.run(
+        [sys.executable, str(Path(__file__).parent / "governance_report.py"), org, *repos]
+    )
+    if result.returncode != 0:
+        print("[conductor] Governance report failed; the previous report was left in place.")
 
 
 if __name__ == "__main__":

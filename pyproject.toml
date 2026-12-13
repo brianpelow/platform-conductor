@@ -4,7 +4,7 @@ build-backend = "hatchling.build"
 
 [project]
 name = "platform-conductor"
-version = "0.1.0"
+version = "0.2.0"
 description = "Meta-orchestrator for the brianpelow platform â€” coordinates agents, detects failures, and publishes weekly health summaries"
 readme = "README.md"
 license = { text = "Apache-2.0" }

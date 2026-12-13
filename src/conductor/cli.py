@@ -29,7 +29,7 @@ console = Console()
 def status(
     output_json: bool = typer.Option(False, "--json", help="Output as JSON"),
 ) -> None:
-    """Show current health of the 15 monitored repos."""
+    """Show current health of every repo with a scheduled agent."""
     config = ConductorConfig.from_env()
     monitor = GitHubMonitor(config)
 
