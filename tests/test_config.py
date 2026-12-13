@@ -1,51 +1,26 @@
 """Tests for ConductorConfig."""
 
-from conductor.core.config import PORTFOLIO_REPOS, ConductorConfig
-
-
-def test_portfolio_repos_count() -> None:
-    assert len(PORTFOLIO_REPOS) == 15
+from conductor.core.config import SAMPLE_REPOS, ConductorConfig
 
 
 def test_config_defaults() -> None:
     config = ConductorConfig()
     assert config.org == "brianpelow"
     assert config.industry == "fintech"
-    assert len(config.repos) == 15
+    assert config.repos == []  # empty means every discovered repo
+
+
+def test_sample_repos_are_only_for_tokenless_runs() -> None:
+    assert 0 < len(SAMPLE_REPOS) < 10
 
 
 def test_has_github_false() -> None:
-    config = ConductorConfig()
-    assert config.has_github is False
+    assert ConductorConfig().has_github is False
 
 
 def test_has_github_true() -> None:
-    config = ConductorConfig(github_token="test-token")
-    assert config.has_github is True
+    assert ConductorConfig(github_token="test-token").has_github is True
 
 
 def test_has_api_key_false() -> None:
-    config = ConductorConfig()
-    assert config.has_api_key is False
-
-
-def test_all_portfolio_repos_present() -> None:
-    expected = [
-        "repoforge",
-        "pr-autopilot",
-        "runbook-gen",
-        "mcp-incident-intel",
-        "mcp-compliance-grc",
-        "mcp-developer-portal",
-        "TeamHealthRadar",
-        "PlatformSLOBoard",
-        "TechDebtLedger",
-        "IncidentPilot",
-        "DataPipelineAgent",
-        "BoardroomBrief",
-        "innersource-scorecard",
-        "service-catalog-sync",
-        "platform-maturity-model",
-    ]
-    for repo in expected:
-        assert repo in PORTFOLIO_REPOS
+    assert ConductorConfig().has_api_key is False

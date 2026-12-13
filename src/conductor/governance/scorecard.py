@@ -139,17 +139,15 @@ def _apply(score: RepoGovernanceScore, check: str, passed: bool) -> None:
 
 def compute_platform_governance(repo_paths: list[tuple[str, Path]]) -> PlatformGovernanceReport:
     """Compute governance report across all repos."""
-    report = PlatformGovernanceReport(
-        generated_at=datetime.now(UTC).isoformat(),
-        repo_count=len(repo_paths),
-    )
+    report = PlatformGovernanceReport(generated_at=datetime.now(UTC).isoformat())
 
+    # A repo that is not present is not scored. It never receives a placeholder
+    # score: that is how this report once published "Optimizing" for repos it
+    # had not read.
     for repo_name, repo_path in repo_paths:
         if repo_path.exists():
-            score = score_repo_governance(repo_path, repo_name)
-        else:
-            score = _mock_score(repo_name)
-        report.repo_scores.append(score)
+            report.repo_scores.append(score_repo_governance(repo_path, repo_name))
+    report.repo_count = len(report.repo_scores)
 
     if report.repo_scores:
         report.avg_score = round(
@@ -184,15 +182,3 @@ def compute_platform_governance(repo_paths: list[tuple[str, Path]]) -> PlatformG
 
     return report
 
-
-def _mock_score(repo_name: str) -> RepoGovernanceScore:
-    """Mock score for repos not cloned locally."""
-    score = RepoGovernanceScore(repo=repo_name)
-    for check, (name, points) in CHECKS.items():
-        if check not in ("adr_directory", "nightly_agent"):
-            score.total += points
-            score.checks_passed.append(name)
-        else:
-            score.checks_failed.append(name)
-    score.level = "mostly-compliant"
-    return score

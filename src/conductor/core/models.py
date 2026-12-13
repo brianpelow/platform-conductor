@@ -29,6 +29,19 @@ class WorkflowRun(BaseModel):
         return "nightly" in self.workflow.lower() or "agent" in self.workflow.lower()
 
 
+class AgentStatus(BaseModel):
+    """One scheduled workflow and how its latest scheduled run looks."""
+
+    workflow: str
+    path: str = ""
+    cadence_hours: float = 24.0
+    state: str = "active"
+    last_run: str | None = None
+    conclusion: str = ""
+    # ok | running | late | stopped | failed | disabled | never_run
+    verdict: str = "ok"
+
+
 class RepoHealth(BaseModel):
     """Health status for a single repository."""
 
@@ -38,7 +51,11 @@ class RepoHealth(BaseModel):
     ci_succeeded: bool = False
     open_issues: int = 0
     health_score: int = 0
+    # healthy | degraded | failed | unknown (could not be read)
     status: str = "unknown"
+    source: str = "github"  # github | sample
+    agents: list[AgentStatus] = Field(default_factory=list)
+    notes: list[str] = Field(default_factory=list)
 
 
 class PlatformHealth(BaseModel):
@@ -48,7 +65,8 @@ class PlatformHealth(BaseModel):
     total_repos: int = 0
     healthy_repos: int = 0
     failed_repos: int = 0
-    skipped_repos: int = 0
+    skipped_repos: int = 0  # repos that could not be read; excluded from the score
+    scheduled_agents: int = 0
     platform_score: int = 0
     repo_health: list[RepoHealth] = Field(default_factory=list)
     failures: list[str] = Field(default_factory=list)

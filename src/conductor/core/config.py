@@ -6,23 +6,9 @@ import os
 
 from pydantic import BaseModel, Field
 
-PORTFOLIO_REPOS = [
-    "repoforge",
-    "pr-autopilot",
-    "runbook-gen",
-    "mcp-incident-intel",
-    "mcp-compliance-grc",
-    "mcp-developer-portal",
-    "TeamHealthRadar",
-    "PlatformSLOBoard",
-    "TechDebtLedger",
-    "IncidentPilot",
-    "DataPipelineAgent",
-    "BoardroomBrief",
-    "innersource-scorecard",
-    "service-catalog-sync",
-    "platform-maturity-model",
-]
+# Used only to illustrate output when no GitHub token is configured. With a
+# token, the monitored set is discovered live (conductor.core.discovery).
+SAMPLE_REPOS = ["DataPipelineAgent", "IncidentPilot", "BoardroomBrief"]
 
 GITHUB_ORG = "brianpelow"
 
@@ -33,7 +19,8 @@ class ConductorConfig(BaseModel):
     github_token: str = Field("", description="GitHub API token")
     openrouter_api_key: str = Field("", description="OpenRouter API key")
     org: str = Field(GITHUB_ORG, description="GitHub organization")
-    repos: list[str] = Field(default_factory=lambda: PORTFOLIO_REPOS)
+    # Optional filter. Empty means monitor every discovered repo.
+    repos: list[str] = Field(default_factory=list)
     industry: str = Field("fintech", description="Industry context")
 
     @classmethod
