@@ -1,13 +1,13 @@
 {
-  "generated_at": "2026-12-13T16:45:11.936794+00:00",
-  "date": "2026-12-13",
-  "avg_score": 87.4,
+  "generated_at": "2026-12-14T18:04:16.642359+00:00",
+  "date": "2026-12-14",
+  "avg_score": 87.1,
   "governance_level": 4,
   "governance_level_name": "Measured",
-  "repo_count": 44,
+  "repo_count": 45,
   "not_scored": [],
   "fully_compliant": 25,
-  "mostly_compliant": 16,
+  "mostly_compliant": 17,
   "non_compliant": 3,
   "top_gaps": [
     "CHANGELOG updated in last 30 days",
@@ -242,6 +242,16 @@
       "level": "fully-compliant",
       "passed": 8,
       "failed": []
+    },
+    {
+      "repo": "model-router",
+      "score": 75,
+      "level": "mostly-compliant",
+      "passed": 6,
+      "failed": [
+        "CHANGELOG updated in last 30 days",
+        "Nightly agent configured"
+      ]
     },
     {
       "repo": "orbit-platform",
