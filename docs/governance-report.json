@@ -254,7 +254,7 @@
       ]
     },
     {
-      "repo": "orbit-platform",
+      "repo": "image-governance-pipeline",
       "score": 90,
       "level": "fully-compliant",
       "passed": 7,
