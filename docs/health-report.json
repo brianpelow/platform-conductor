@@ -326,7 +326,7 @@
       "notes": []
     },
     {
-      "repo": "orbit-platform",
+      "repo": "image-governance-pipeline",
       "score": 100,
       "status": "healthy",
       "agent_ok": true,
