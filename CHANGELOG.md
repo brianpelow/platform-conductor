@@ -2,6 +2,21 @@
 
 ## [Unreleased]
 
+## 2026-12-30
+
+### Fixed
+- A LICENSE file counted as valid whatever it contained.
+- A placeholder in the ADR directory counted as a decision record.
+- Sample mode counted issues as opened.
+
+### Added
+- First architecture decision record: health is judged against each agent's own schedule.
+- Security policy.
+
+### Security
+- GitHub Actions are pinned to commit hashes, and workflows run with read-only tokens unless a job needs more.
+- The dependency lock file is committed, checked in CI and refreshed.
+
 ## [0.2.0] - 2026-12-13
 
 ### Changed

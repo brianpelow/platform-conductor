@@ -16,8 +16,8 @@ def detect_failures(repo_health: list[RepoHealth]) -> list[RepoHealth]:
 def open_failure_issue(repo: str, health: RepoHealth, config: ConductorConfig) -> bool:
     """Open a GitHub issue for a failed nightly agent run."""
     if not config.has_github:
-        print(f"[mock] Would open issue on {repo}: agent run failed")
-        return True
+        print(f"[sample] Would open issue on {repo}: agent run failed")
+        return False
     title = f"[platform-conductor] Scheduled agent failure detected - {repo}"
     headers = {
         "Authorization": f"Bearer {config.github_token}",

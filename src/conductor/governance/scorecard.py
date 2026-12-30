@@ -8,12 +8,12 @@ from pathlib import Path
 
 CHECKS = {
     "codeowners": ("CODEOWNERS defined", 10),
-    "adr_directory": ("ADR directory present", 10),
+    "adr_directory": ("Architecture decisions recorded", 10),
     "changelog_fresh": ("CHANGELOG updated in last 30 days", 10),
     "contributing": ("CONTRIBUTING.md present", 10),
     "ci_workflow": ("CI workflow configured", 15),
     "nightly_agent": ("Nightly agent configured", 15),
-    "license": ("LICENSE present", 10),
+    "license": ("LICENSE contains license terms", 10),
     "tests_present": ("Test suite present", 20),
 }
 
@@ -60,7 +60,8 @@ def score_repo_governance(repo_path: Path, repo_name: str) -> RepoGovernanceScor
     _apply(score, "codeowners", has_codeowners)
 
     # ADR directory
-    has_adr = (repo_path / "docs" / "adr").exists()
+    adr_dir = repo_path / "docs" / "adr"
+    has_adr = any(f.name.lower() != "readme.md" for f in adr_dir.glob("*.md"))
     _apply(score, "adr_directory", has_adr)
 
     # CHANGELOG freshness
@@ -88,7 +89,7 @@ def score_repo_governance(repo_path: Path, repo_name: str) -> RepoGovernanceScor
     has_ci = False
     wf_dir = repo_path / ".github" / "workflows"
     if wf_dir.exists():
-        for wf in wf_dir.glob("*.yml"):
+        for wf in wf_dir.glob("*.y*ml"):
             content = wf.read_text(errors="ignore")
             if "pytest" in content or "test" in content.lower() or "ruff" in content:
                 has_ci = True
@@ -98,7 +99,7 @@ def score_repo_governance(repo_path: Path, repo_name: str) -> RepoGovernanceScor
     # Nightly agent
     has_nightly = False
     if wf_dir.exists():
-        for wf in wf_dir.glob("*.yml"):
+        for wf in wf_dir.glob("*.y*ml"):
             content = wf.read_text(errors="ignore")
             if "cron" in content and ("nightly" in content.lower() or "agent" in content.lower()):
                 has_nightly = True
@@ -106,7 +107,7 @@ def score_repo_governance(repo_path: Path, repo_name: str) -> RepoGovernanceScor
     _apply(score, "nightly_agent", has_nightly)
 
     # LICENSE
-    has_license = (repo_path / "LICENSE").exists() or (repo_path / "LICENSE.md").exists()
+    has_license = any(_is_license(repo_path / n) for n in ("LICENSE", "LICENSE.md"))
     _apply(score, "license", has_license)
 
     # Tests
@@ -126,6 +127,21 @@ def score_repo_governance(repo_path: Path, repo_name: str) -> RepoGovernanceScor
         score.level = "non-compliant"
 
     return score
+
+
+def _is_license(path: Path) -> bool:
+    """A license file must contain license terms, not a pointer to them."""
+    if not path.is_file():
+        return False
+    text = path.read_text(encoding="utf-8", errors="replace")
+    return len(text) >= 1000 and any(
+        marker in text
+        for marker in (
+            "TERMS AND CONDITIONS FOR USE",
+            "Permission is hereby granted, free of charge",
+            "Redistribution and use in source and binary forms",
+        )
+    )
 
 
 def _apply(score: RepoGovernanceScore, check: str, passed: bool) -> None:
