@@ -23,12 +23,13 @@ def make_compliant_repo(tmpdir: str) -> Path:
         "runs-on: ubuntu-latest\n"
     )
     (path / "docs" / "adr").mkdir(parents=True)
+    (path / "docs" / "adr" / "0001-x.md").write_text("# ADR")
     (path / "CHANGELOG.md").write_text(
         f"# Changelog\n\n## [0.1.0] - {__import__('datetime').date.today().isoformat()}\n\n### "
         "Added\n- Initial release"
     )
     (path / "CONTRIBUTING.md").write_text("# Contributing")
-    (path / "LICENSE").write_text("Apache 2.0")
+    (path / "LICENSE").write_text("TERMS AND CONDITIONS FOR USE\n" * 40)
     (path / "tests").mkdir()
     (path / "tests" / "test_main.py").write_text("def test_x(): pass")
     return path
@@ -53,7 +54,7 @@ def test_empty_repo_scores_zero() -> None:
 def test_partial_compliance() -> None:
     with tempfile.TemporaryDirectory() as tmpdir:
         path = Path(tmpdir)
-        (path / "LICENSE").write_text("Apache 2.0")
+        (path / "LICENSE").write_text("TERMS AND CONDITIONS FOR USE\n" * 40)
         (path / "CONTRIBUTING.md").write_text("# Contributing")
         (path / "CHANGELOG.md").write_text(
             f"# Changelog\n\n## [0.1.0] - {__import__('datetime').date.today().isoformat()}"
